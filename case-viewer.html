@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case Viewer</title>
+  <meta name="description" content="Static Vercel page that reads CASEID from the URL and shows it on screen." />
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --accent: #01696f;
+      --border: #d4d1ca;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    main {
+      width: min(100%, 640px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 28px;
+    }
+
+    p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 120px;
+      border: 2px dashed var(--accent);
+      border-radius: 12px;
+      padding: 20px;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(1, 105, 111, 0.06);
+      word-break: break-word;
+    }
+
+    .error {
+      color: #b42318;
+      border-color: #b42318;
+      background: rgba(180, 35, 24, 0.06);
+    }
+
+    code {
+      background: #f3f4f6;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Case Viewer</h1>
+    <p>Open this page with a URL like <code>?CASEID=12345</code>.</p>
+    <div id="case-placeholder" class="placeholder">Waiting for CASEID...</div>
+  </main>
+
+  <script>
+    const placeholder = document.getElementById('case-placeholder');
+    const params = new URLSearchParams(window.location.search);
+    const caseId = params.get('CASEID');
+
+    if (caseId !== null && /^\d+$/.test(caseId)) {
+      placeholder.textContent = caseId;
+    } else {
+      placeholder.textContent = 'Invalid or missing CASEID';
+      placeholder.classList.add('error');
+    }
+  </script>
+</body>
+</html>
